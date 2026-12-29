@@ -10,8 +10,8 @@
 | concord 精简 | SwiftFlClash，smart 智能选择，28 组 | https://raw.githubusercontent.com/outuoni/flclash/main/concord-lite.js |
 | mihomo 全量 | 普通 mihomo 核心 FlClash，url-test 自动选择，36 组 | https://raw.githubusercontent.com/outuoni/flclash/main/mihomo.js |
 | mihomo 精简 | 普通 mihomo 核心，28 组 | https://raw.githubusercontent.com/outuoni/flclash/main/mihomo-lite.js |
-| 自动版 | 地区组 smart 自动选，智能组走地区组 | https://raw.githubusercontent.com/outuoni/flclash/main/script.js |
-| 手动版 | Muse/人工智能/GPT/gemini 组手动选美日港节点 | https://raw.githubusercontent.com/outuoni/flclash/main/script-manual-ai.js |
+| 自动版 | 地区组 smart 自动选，智能组走地区组 | https://raw.githubusercontent.com/outuoni/flclash/main/smart.js |
+| 手动版 | Muse/人工智能/GPT/gemini 组手动选美日港节点 | https://raw.githubusercontent.com/outuoni/flclash/main/manual.js |
 
 精简版关掉：苹果、微软、Spotify、国外媒体、国内媒体、Paypal。
 保留：Muse、人工智能、GPT、gemini、谷歌、Telegram、游戏平台、GitHub、广告拦截、国内直连、兜底分流、11 个地区组、低/高倍率/家宽组。
