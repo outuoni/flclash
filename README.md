@@ -1,6 +1,6 @@
 # FlClash 扩展脚本（自用版）
 
-规则全部走自有仓库 stash-clash-rule，图标全部走自有仓库 mini-icon。DNS/TUN 覆写默认开，IPv6 默认关（防 WebRTC 泄露）。
+规则全部走自有仓库 stash-rule，图标全部走自有仓库 mini-icon。DNS/TUN 覆写默认开，IPv6 默认关（防 WebRTC 泄露）。
 
 ## 选哪份
 

@@ -698,546 +698,546 @@ rule-providers:
     format: yaml
     interval: 86400
     path: ./ruleset/github.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partG/GitHub.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partG/GitHub.rule
   ip纯净检测:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/1.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partI/IPCheck.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partI/IPCheck.rule
   安防摄像头:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/2.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partS/SecurityCamera.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partS/SecurityCamera.rule
   adrules 广告拦截:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/3.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/adrules.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/adrules.rule
   AdGuardSDNS 广告拦截:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/4.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AdGuardSDNSFilter.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AdGuardSDNSFilter.rule
   中国移动:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/5.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChinaMobile.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaMobile.rule
   中国电信:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/6.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChinaTelecom.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaTelecom.rule
   中国联通:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/7.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChinaUnicom.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaUnicom.rule
   中国广电:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/8.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChinaBroadnet.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaBroadnet.rule
   百度:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/9.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partB/Baidu.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partB/Baidu.rule
   百度贴吧:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/10.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partB/BaiDuTieBa.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partB/BaiDuTieBa.rule
   微博:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/11.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partW/Weibo.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partW/Weibo.rule
   知乎:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/12.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partZ/Zhihu.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partZ/Zhihu.rule
   抖音:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/13.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partD/DouYin.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partD/DouYin.rule
   快手:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/14.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partK/KuaiShou.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partK/KuaiShou.rule
   小红书:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/15.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partX/XiaoHongShu.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partX/XiaoHongShu.rule
   夸克:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/16.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partQ/Quark.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partQ/Quark.rule
   迅雷:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/17.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partX/Xunlei.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partX/Xunlei.rule
   Soul:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/18.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partS/Soul.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partS/Soul.rule
   微信:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/19.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partW/WeChat.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partW/WeChat.rule
   QQ:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/20.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partQ/QQ.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partQ/QQ.rule
   QQ音乐:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/21.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partQ/QQMusic.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partQ/QQMusic.rule
   支付宝:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/22.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AliPay.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AliPay.rule
   拼多多:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/23.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partP/Pinduoduo.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partP/Pinduoduo.rule
   京东:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/24.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partJ/JingDong.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partJ/JingDong.rule
   美团:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/25.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partM/MeiTuan.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partM/MeiTuan.rule
   转转:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/26.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partZ/ZhuanZhuan.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partZ/ZhuanZhuan.rule
   闲鱼:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/27.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partX/XianYu.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partX/XianYu.rule
   滴滴出行:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/28.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partD/DiDi.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partD/DiDi.rule
   菜鸟裹裹:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/29.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/CaiNiao.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/CaiNiao.rule
   企查查:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/30.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partQ/QCC.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partQ/QCC.rule
   爱企查:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/31.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AiQiCha.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AiQiCha.rule
   WPS:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/32.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partW/WPS.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partW/WPS.rule
   腾讯视频:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/33.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/TencentVideo.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/TencentVideo.rule
   优酷:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/34.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partY/Youku.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partY/Youku.rule
   爱奇艺:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/35.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partI/iQIYI.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partI/iQIYI.rule
   哔哩哔哩:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/36.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partB/BiliBili.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partB/BiliBili.rule
   搜狐视频:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/37.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partS/SohuVideo.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partS/SohuVideo.rule
   网易云音乐:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/38.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partN/NetEaseMusic.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partN/NetEaseMusic.rule
   虾米音乐:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/39.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partX/XiamiMusic.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partX/XiamiMusic.rule
   咪咕:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/40.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partM/Migu.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partM/Migu.rule
   字节跳动:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/41.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partB/ByteDance.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partB/ByteDance.rule
   小米:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/42.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partX/XiaoMi.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partX/XiaoMi.rule
   🇨🇳 国内媒体:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/43.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChinaMedia.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaMedia.rule
   🇨🇳 国内直连:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/44.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/China.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/China.rule
   ASN-China:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/45.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/ASN-CN.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/ASN-CN.rule
   🤖 Ai智能-国内:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/46.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/ai-cn.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/ai-cn.rule
   📚 Muse:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/47.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partM/MuseAI.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partM/MuseAI.rule
   ✨ Gemini:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/48.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partG/Gemini.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partG/Gemini.rule
   🤖 ChatGPT:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/49.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partC/ChatGPT.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChatGPT.rule
   腾讯AI:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/50.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/tencent-ai.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/tencent-ai.rule
   🤖 Ai智能-国外:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/51.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/ai-global.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/ai-global.rule
   🍎 苹果商店:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/52.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AppStore.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AppStore.rule
   🍎 苹果邮箱:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/53.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AppleMail.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AppleMail.rule
   🍎 TestFlight:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/54.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/TestFlight.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/TestFlight.rule
   🍎 苹果服务:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/55.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/Apple.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/Apple.rule
   Ⓜ️ 微软服务:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/56.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partM/Microsoft.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partM/Microsoft.rule
   🌀Google服务:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/57.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partG/Google.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partG/Google.rule
   王者荣耀国际服:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/58.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partH/HonorOfKings.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partH/HonorOfKings.rule
   🎮 游戏平台:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/59.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partP/PlayStation.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partP/PlayStation.rule
   📲Telegram:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/60.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/Telegram.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/Telegram.rule
   🔥 Tiktok:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/61.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/TikTok.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/TikTok.rule
   📄 Twitter:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/62.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/Twitter.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/Twitter.rule
   👤 Facebook:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/63.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partF/Facebook.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partF/Facebook.rule
   📸 Instagram:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/64.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partI/Instagram.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partI/Instagram.rule
   📹 YouTube:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/65.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partY/YouTube.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partY/YouTube.rule
   🎻 Spotify:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/66.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partS/Spotify.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partS/Spotify.rule
   🪙 Paypal:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/67.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partP/PayPal.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partP/PayPal.rule
   🎥 Netflix:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/68.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partN/Netflix.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partN/Netflix.rule
   🎬 Disney:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/69.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partD/Disney.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partD/Disney.rule
   📖 Reddit:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/70.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partR/Reddit.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partR/Reddit.rule
   🐦 Discord:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/71.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partD/Discord.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partD/Discord.rule
   🐬 Twitch:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/72.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partT/Twitch.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partT/Twitch.rule
   📚 Wikipedia:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/73.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partW/Wikipedia.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partW/Wikipedia.rule
   💥 亚洲媒体:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/74.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partA/AsianMedia.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AsianMedia.rule
   💥 国外媒体:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/75.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partP/ProxyMedia.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partP/ProxyMedia.rule
   💥 全球媒体:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/76.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partG/GlobalMedia.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partG/GlobalMedia.rule
   💥 国外代理:
     type: http
     behavior: classical
     format: yaml
     interval: 86400
     path: ./ruleset/77.yaml
-    url: https://raw.githubusercontent.com/outuoni/stash-clash-rule/main/rule/split/partP/Proxy.rule
+    url: https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partP/Proxy.rule
 proxies: []
 proxy-providers:
   sub1:
