@@ -84,15 +84,15 @@ function main(config) {
   }
   const badRe = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i;
   const sortedNodes = regions.flatMap(([,re]) => proxies.filter(n => new RegExp(re).test(n) && !badRe.test(n))).filter((v,i,a)=>a.indexOf(v)===i);
-  groups.push({name:"🚀 全球节点", icon:ICONS["🚀 全球节点"], type:"select", proxies:[...regionNames, ...sortedNodes, ...proxies.filter(n => !sortedNodes.includes(n) && !badRe.test(n))], "empty-fallback":"REJECT"});
+  groups.push({name:"🚀 全球节点", icon:ICONS["🚀 全球节点"], type:"select", use:providerNames, proxies:[...regionNames, ...sortedNodes, ...proxies.filter(n => !sortedNodes.includes(n) && !badRe.test(n))], "empty-fallback":"REJECT"});
   groups.push({name:"🚀 自动选择", icon:ICONS["🚀 自动选择"], use:providerNames, type:"url-test", proxies:["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点","🇰🇷 韩国节点","🇹🇼 台湾节点"], interval:600, lazy:true, tolerance:30, "exclude-type":"direct", "empty-fallback":"REJECT"});
   const commonRegions = ["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点"];
-  const svc = (name, def, custom) => { if (ENABLE[name] === false) return; groups.push({name, icon:ICONS[name], type:"select", "empty-fallback":"REJECT", proxies:custom || [def, ...commonRegions, "🚀 自动选择", "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)}); };
+  const svc = (name, def, custom) => { if (ENABLE[name] === false) return; groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:custom || [def, ...commonRegions, "🚀 自动选择", "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)}); };
   const aiManual = (name) => { if (ENABLE[name] === false) return;
     const pats = [/美国|🇺🇸/, /日本|🇯🇵/, /香港|🇭🇰/, /新加坡|🇸🇬/, /台湾|🇹🇼/, /韩国|🇰🇷/];
     const bad = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i;
     const list = [...new Set(pats.flatMap(re => proxies.filter(n => re.test(n) && !bad.test(n))))];
-    groups.push({name, icon:ICONS[name], type:"select", "empty-fallback":"REJECT", proxies:[...commonRegions, ...list]});
+    groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:[...commonRegions, ...list]});
   };
   aiManual("📚 Muse");
   svc("🤖 Ai", "🇺🇸 美国节点");
@@ -114,14 +114,14 @@ function main(config) {
   svc("🪙 Paypal", "🇺🇸 美国节点");
   svc("GitHub", "🇺🇸 美国节点");
   groups.push({name:"🚫 广告拦截", icon:ICONS["🚫 广告拦截"], type:"select", proxies:["REJECT","DIRECT"]});
-  groups.push({name:"🚀 兜底分流", icon:ICONS["🚀 兜底分流"], type:"select", proxies:["🇺🇸 美国节点", ...regionNames, "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)});
+  groups.push({name:"🚀 兜底分流", icon:ICONS["🚀 兜底分流"], type:"select", use:providerNames, proxies:["🇺🇸 美国节点", ...regionNames, "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)});
 
   // 低倍率 / 高倍率 / 家宽节点组（按节点名识别，无匹配不生成）
   const badName = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益/i;
   const rateGroup = (name, re) => {
     if (ENABLE[name] === false) return;
     const list = [...new Set(proxies.filter(n => re.test(n) && !badName.test(n)))];
-    if (list.length) groups.push({name, icon:ICONS[name], type:"select", "empty-fallback":"REJECT", proxies:list});
+    if (list.length) groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:list});
   };
   rateGroup("低倍率节点", /(?<![\d.])0(\.[0-5]|[*×x倍])|[*×x]0(?!\.)|低倍|实验性/i);
   rateGroup("高倍率节点", /[*×x](?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?|(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?(?:倍|[*×x])/i);
