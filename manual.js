@@ -57,6 +57,7 @@ function main(config) {
     providers[sub.name] = {type: "http", url: sub.url, interval: 3600, path: "./providers/" + sub.name + ".yaml", "health-check": {enable: true, url: "https://www.gstatic.com/generate_204", interval: 600}};
   }
   if (Object.keys(providers).length) config["proxy-providers"] = providers;
+  const providerNames = Object.keys(providers); // 订阅引用（订阅1/2/3 及已有订阅）
   const proxies = (config.proxies || []).map(p => p.name).filter(Boolean);
   const pick = (re) => {
     const list = proxies.filter(n => re.test(n) && !/回国|校园|游戏|GAME|剩余|流量|到期|官网/i.test(n));
@@ -79,7 +80,7 @@ function main(config) {
   const groups = [];
   // 地区自动测速组
   for (const [name, re] of regions) {
-    groups.push({name, icon:ICONS[name], type:"select", "include-all":true, filter:re, hidden:OPTIONS["隐藏地区组"], "exclude-filter":"(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?://|www\.|t\.me|@|^\[[0-9a-f-]{36}\]"});
+    groups.push({name, icon:ICONS[name], type:"select", "include-all":true, use:providerNames, filter:re, hidden:OPTIONS["隐藏地区组"], "exclude-filter":"(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?://|www\.|t\.me|@|^\[[0-9a-f-]{36}\]"});
   }
   const badRe = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i;
   const sortedNodes = regions.flatMap(([,re]) => proxies.filter(n => new RegExp(re).test(n) && !badRe.test(n))).filter((v,i,a)=>a.indexOf(v)===i);
@@ -92,7 +93,7 @@ function main(config) {
     if (uniq.length) groups.push({name, icon:ICONS[name], type:"select", proxies:[...(front||[]), ...uniq]});
     else groups.push({name, icon:ICONS[name], type:"select", "include-all":true, filter:order.map(r=>r+"|"+({"日本":"🇯🇵","美国":"🇺🇸","香港":"🇭🇰"}[r])).join("|"), "exclude-filter":"(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?://|www\.|t\.me|@|^\[[0-9a-f-]{36}\]"});
   };
-  groups.push({name:"🚀 自动选择", icon:ICONS["🚀 自动选择"], type:"smart", proxies:["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点","🇰🇷 韩国节点","🇹🇼 台湾节点"], interval:600, lazy:true, tolerance:30, "exclude-type":"direct", "empty-fallback":"REJECT"});
+  groups.push({name:"🚀 自动选择", icon:ICONS["🚀 自动选择"], use:providerNames, type:"smart", proxies:["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点","🇰🇷 韩国节点","🇹🇼 台湾节点"], interval:600, lazy:true, tolerance:30, "exclude-type":"direct", "empty-fallback":"REJECT"});
   const commonRegions = ["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点"];
   const svc = (name, def, custom) => { if (ENABLE[name] === false) return; groups.push({name, icon:ICONS[name], type:"select", "empty-fallback":"REJECT", proxies:custom || [def, ...commonRegions, "🚀 自动选择", "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)}); };
   manualAI("📚 Muse", ["美国","日本","香港","新加坡","台湾","韩国"], commonRegions);
