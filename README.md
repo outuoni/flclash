@@ -1,6 +1,6 @@
 # FlClash 扩展脚本（自用版）
 
-写法参考 [AIsouler/MyClash](https://github.com/AIsouler/MyClash) 新版：`const main` 箭头入口、策略组内显式列节点、smart 测速参数补齐、不写新版核心不支持的键。策略组、分流规则、默认选择不变；规则走自有 stash-rule，图标走自有 mini-icon。
+写法参考 [AIsouler/MyClash](https://github.com/AIsouler/MyClash) 新版：`const main` 箭头入口、策略组内显式列节点、smart 测速参数补齐、不写新版核心不支持的键。策略组、分流规则、默认选择不变；规则走自有 stash-rule，图标走自有 mini-icon。两份广告集例外：adrules 走上游 mrs、AdGuardSDNS 走本仓库 adguard.txt（domain 格式），classical 版共 34 万条在 iOS 扩展里超内存会被系统杀（killed / 隧道起不来），换格式后策略不变。
 
 ## 选哪份
 

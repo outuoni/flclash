@@ -1,6 +1,7 @@
 // FlClash 扩展脚本（mihomo-lite（旧版内核，精简），自用版：自有规则+自有图标）
 // 脚本链接：https://raw.githubusercontent.com/outuoni/flclash/main/mihomo-lite.js
 // 写法参考 AIsouler/MyClash 新版：const main 箭头入口、组内显式列节点、smart 参数补齐；策略不变
+// 广告集改 domain/mrs 轻量格式：两份 classical 共 34 万条在 iOS 扩展里超内存被杀，策略不变
 // 用法：FlClash → 配置 → 订阅 → 扩展 → 扩展脚本，填上面链接或粘贴全文，保存后刷新订阅；关掉 App 的 DNS 覆写
 const main = (config) => {
   const ICONS = {
@@ -136,8 +137,8 @@ const main = (config) => {
     "GitHub": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/github.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partG/GitHub.rule"},
     "ip纯净检测": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/1.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partI/IPCheck.rule"},
     "安防摄像头": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/2.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partS/SecurityCamera.rule"},
-    "adrules 广告拦截": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/3.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/adrules.rule"},
-    "AdGuardSDNS 广告拦截": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/4.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partA/AdGuardSDNSFilter.rule"},
+    "adrules 广告拦截": {type:"http", behavior:"domain", format:"mrs", interval:86400, path:"./ruleset/adrules.mrs", url:"https://adrules.top/adrules-mihomo.mrs"},
+    "AdGuardSDNS 广告拦截": {type:"http", behavior:"domain", format:"text", interval:86400, path:"./ruleset/adguard.txt", url:"https://raw.githubusercontent.com/outuoni/flclash/main/adguard.txt"},
     "中国移动": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/5.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaMobile.rule"},
     "中国电信": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/6.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaTelecom.rule"},
     "中国联通": {type:"http", behavior:"classical", format:"yaml", interval:86400, path:"./ruleset/7.yaml", url:"https://raw.githubusercontent.com/outuoni/stash-rule/main/rule/split/partC/ChinaUnicom.rule"},
