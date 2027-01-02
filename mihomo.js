@@ -1,6 +1,8 @@
-// FlClash 扩展脚本（mihomo，自用版：自有规则+自有图标）
-// 用法：FlClash → 配置 → 订阅 → 扩展 → 脚本模式 → 订阅脚本，填远程链接或粘贴全文
-function main(config) {
+// FlClash 扩展脚本（mihomo（旧版内核，全量），自用版：自有规则+自有图标）
+// 脚本链接：https://raw.githubusercontent.com/outuoni/flclash/main/mihomo.js
+// 写法参考 AIsouler/MyClash 新版：const main 箭头入口、组内显式列节点、smart 参数补齐；策略不变
+// 用法：FlClash → 配置 → 订阅 → 扩展 → 扩展脚本，填上面链接或粘贴全文，保存后刷新订阅；关掉 App 的 DNS 覆写
+const main = (config) => {
   const ICONS = {
     "🇺🇸 美国节点": "https://raw.githubusercontent.com/outuoni/mini-icon/main/Color/US.png",
     "🇯🇵 日本节点": "https://raw.githubusercontent.com/outuoni/mini-icon/main/Color/JP.png",
@@ -80,19 +82,20 @@ function main(config) {
   const groups = [];
   // 地区自动测速组
   for (const [name, re] of regions) {
-    groups.push({name, icon:ICONS[name], type:"url-test", "include-all":true, use:providerNames, filter:re, hidden:OPTIONS["隐藏地区组"], lazy:true, tolerance:30, "exclude-type":"direct", "exclude-filter":"(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?://|www\.|t\.me|@|^\[[0-9a-f-]{36}\]", interval:600, "empty-fallback":"REJECT"});
+    const regionList = proxies.filter(n => new RegExp(re).test(n) && !/GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i.test(n));
+    groups.push({name, icon:ICONS[name], type:"url-test", proxies:regionList.length ? regionList : ["REJECT"], ...(providerNames.length ? {use:providerNames, filter:re, "exclude-filter":"(?i)GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?://|www\.|t\.me|@|^\[[0-9a-f-]{36}\]"} : {}), hidden:OPTIONS["隐藏地区组"], url:"https://captive.apple.com", timeout:5000, "max-failed-times":3, lazy:true, tolerance:30, "exclude-type":"direct", interval:600, "empty-fallback":"REJECT", });
   }
   const badRe = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i;
   const sortedNodes = regions.flatMap(([,re]) => proxies.filter(n => new RegExp(re).test(n) && !badRe.test(n))).filter((v,i,a)=>a.indexOf(v)===i);
-  groups.push({name:"🚀 全球节点", icon:ICONS["🚀 全球节点"], type:"select", use:providerNames, proxies:[...regionNames, ...sortedNodes, ...proxies.filter(n => !sortedNodes.includes(n) && !badRe.test(n))], "empty-fallback":"REJECT"});
-  groups.push({name:"🚀 自动选择", icon:ICONS["🚀 自动选择"], use:providerNames, type:"url-test", proxies:["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点","🇰🇷 韩国节点","🇹🇼 台湾节点"], interval:600, lazy:true, tolerance:30, "exclude-type":"direct", "empty-fallback":"REJECT"});
+  groups.push({name:"🚀 全球节点", icon:ICONS["🚀 全球节点"], type:"select", ...(providerNames.length ? {use:providerNames} : {}), proxies:[...regionNames, ...sortedNodes, ...proxies.filter(n => !sortedNodes.includes(n) && !badRe.test(n))], "empty-fallback":"REJECT"});
+  groups.push({name:"🚀 自动选择", icon:ICONS["🚀 自动选择"], ...(providerNames.length ? {use:providerNames} : {}), type:"url-test", proxies:["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点","🇰🇷 韩国节点","🇹🇼 台湾节点"], url:"https://captive.apple.com", timeout:5000, "max-failed-times":3, interval:600, lazy:true, tolerance:30, "exclude-type":"direct", "empty-fallback":"REJECT"});
   const commonRegions = ["🇺🇸 美国节点","🇯🇵 日本节点","🇭🇰 香港节点","🇸🇬 新加坡节点"];
-  const svc = (name, def, custom) => { if (ENABLE[name] === false) return; groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:custom || [def, ...commonRegions, "🚀 自动选择", "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)}); };
+  const svc = (name, def, custom) => { if (ENABLE[name] === false) return; groups.push({name, icon:ICONS[name], type:"select", ...(providerNames.length ? {use:providerNames} : {}), "empty-fallback":"REJECT", proxies:custom || [def, ...commonRegions, "🚀 自动选择", "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)}); };
   const aiManual = (name) => { if (ENABLE[name] === false) return;
     const pats = [/美国|🇺🇸/, /日本|🇯🇵/, /香港|🇭🇰/, /新加坡|🇸🇬/, /台湾|🇹🇼/, /韩国|🇰🇷/];
     const bad = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益|剩余|距离|下次|套餐|建议|卡顿|放丢失|官网|https?:\/\/|www\.|t\.me|@|^\[[0-9a-f-]{36}\]/i;
     const list = [...new Set(pats.flatMap(re => proxies.filter(n => re.test(n) && !bad.test(n))))];
-    groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:[...commonRegions, ...list]});
+    groups.push({name, icon:ICONS[name], type:"select", ...(providerNames.length ? {use:providerNames} : {}), "empty-fallback":"REJECT", proxies:[...commonRegions, ...list]});
   };
   aiManual("📚 Muse");
   svc("🤖 Ai", "🇺🇸 美国节点");
@@ -114,14 +117,14 @@ function main(config) {
   svc("🪙 Paypal", "🇺🇸 美国节点");
   svc("GitHub", "🇺🇸 美国节点");
   groups.push({name:"🚫 广告拦截", icon:ICONS["🚫 广告拦截"], type:"select", proxies:["REJECT","DIRECT"]});
-  groups.push({name:"🚀 兜底分流", icon:ICONS["🚀 兜底分流"], type:"select", use:providerNames, proxies:["🇺🇸 美国节点", ...regionNames, "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)});
+  groups.push({name:"🚀 兜底分流", icon:ICONS["🚀 兜底分流"], type:"select", ...(providerNames.length ? {use:providerNames} : {}), proxies:["🇺🇸 美国节点", ...regionNames, "🚀 全球节点", "DIRECT"].filter((v,i,a)=>a.indexOf(v)===i)});
 
   // 低倍率 / 高倍率 / 家宽节点组（按节点名识别，无匹配不生成）
   const badName = /GB|Traffic|Expire|Premium|频道|订阅|ISP|流量|到期|重置|回国|校园|客服|工单|返利|优惠|邀请|教程|电报|余额|过期|失联|公益/i;
   const rateGroup = (name, re) => {
     if (ENABLE[name] === false) return;
     const list = [...new Set(proxies.filter(n => re.test(n) && !badName.test(n)))];
-    if (list.length) groups.push({name, icon:ICONS[name], type:"select", use:providerNames, "empty-fallback":"REJECT", proxies:list});
+    if (list.length) groups.push({name, icon:ICONS[name], type:"select", ...(providerNames.length ? {use:providerNames} : {}), "empty-fallback":"REJECT", proxies:list});
   };
   rateGroup("低倍率节点", /(?<![\d.])0(\.[0-5]|[*×x倍])|[*×x]0(?!\.)|低倍|实验性/i);
   rateGroup("高倍率节点", /[*×x](?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?|(?<![\d.])(?:[2-9]\d*|[1-9]\d+)(?:\.\d+)?(?:倍|[*×x])/i);
@@ -260,7 +263,6 @@ function main(config) {
     "RULE-SET,🇨🇳 国内媒体,🍔 国内媒体",
     "RULE-SET,🇨🇳 国内直连,DIRECT",
     "RULE-SET,ASN-China,DIRECT",
-    "GEOIP,CN,DIRECT",
     "RULE-SET,🤖 Ai智能-国内,🇨🇳 国内直连",
     "RULE-SET,📚 Muse,📚 Muse",
     "RULE-SET,✨ Gemini,✨ gemini",
@@ -330,4 +332,4 @@ function main(config) {
     config["hosts"] = {"doh.pub": ["1.12.12.12", "120.53.53.53"], "dns.google": ["8.8.8.8", "8.8.4.4"]};
   }
   return config;
-}
+};

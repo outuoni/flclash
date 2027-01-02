@@ -1,34 +1,31 @@
 # FlClash 扩展脚本（自用版）
 
-规则全部走自有仓库 stash-rule，图标全部走自有仓库 mini-icon。DNS/TUN 覆写默认开，IPv6 默认关（防 WebRTC 泄露）。
+写法参考 [AIsouler/MyClash](https://github.com/AIsouler/MyClash) 新版：`const main` 箭头入口、策略组内显式列节点、smart 测速参数补齐、不写新版核心不支持的键。策略组、分流规则、默认选择不变；规则走自有 stash-rule，图标走自有 mini-icon。
 
 ## 选哪份
 
-| 版本 | 适合 | 链接 |
-|---|---|---|
-| concord 全量 | SwiftFlClash（Concord 内核），smart 智能选择，36 组 | https://raw.githubusercontent.com/outuoni/flclash/main/concord.js |
-| concord 精简 | SwiftFlClash，smart 智能选择，28 组 | https://raw.githubusercontent.com/outuoni/flclash/main/concord-lite.js |
-| mihomo 全量 | 普通 mihomo 核心 FlClash，url-test 自动选择，36 组 | https://raw.githubusercontent.com/outuoni/flclash/main/mihomo.js |
-| mihomo 精简 | 普通 mihomo 核心，28 组 | https://raw.githubusercontent.com/outuoni/flclash/main/mihomo-lite.js |
-| 自动版 | 地区组 smart 自动选，智能组走地区组 | https://raw.githubusercontent.com/outuoni/flclash/main/smart.js |
-| 手动版 | Muse/人工智能/GPT/gemini 组手动选美日港节点 | https://raw.githubusercontent.com/outuoni/flclash/main/manual.js |
+新版 FlClash（Concord 内核）用前四份，旧版 mihomo 内核用后两份：
 
-精简版关掉：苹果、微软、Spotify、国外媒体、国内媒体、Paypal。
-保留：Muse、人工智能、GPT、gemini、谷歌、Telegram、游戏平台、GitHub、广告拦截、国内直连、兜底分流、11 个地区组、低/高倍率/家宽组。
+1. smart 全量：地区组和自动选择都自动测速
+   https://raw.githubusercontent.com/outuoni/flclash/main/smart.js
+2. manual 手动：地区组手动选，自动选择自动测速
+   https://raw.githubusercontent.com/outuoni/flclash/main/manual.js
+3. concord 全量：同 smart，Concord 写法
+   https://raw.githubusercontent.com/outuoni/flclash/main/concord.js
+4. concord-lite 精简：同 concord，部分服务组默认关
+   https://raw.githubusercontent.com/outuoni/flclash/main/concord-lite.js
+5. mihomo 全量：旧版内核，地区组 url-test
+   https://raw.githubusercontent.com/outuoni/flclash/main/mihomo.js
+6. mihomo-lite 精简：同 mihomo，部分服务组默认关
+   https://raw.githubusercontent.com/outuoni/flclash/main/mihomo-lite.js
 
-## 导入方法
+## 怎么导入
 
-1. FlClash → 配置 → 订阅 → 扩展 → 脚本模式 → 订阅脚本
-2. 填上面对应版本的远程链接，或粘贴脚本全文
-3. 保存后刷新订阅，策略组和规则自动生成
+1. FlClash → 配置 → 订阅 → 扩展 → 扩展脚本，填上面链接或粘贴脚本全文，保存
+2. 回到配置页刷新订阅，再启动
+3. 关掉 App 里的 DNS 覆写，脚本里已经写好 DNS，两个一起开会打架
+4. 脚本更新后不用重新导入，刷新订阅就会拉新版；没生效就删掉扩展脚本重新填一次链接
 
 ## 开关
 
-脚本顶部 `OPTIONS` 改 true/false 生效：
-
-- `隐藏地区组`：默认关。开后 11 个地区组不在策略页显示
-- `屏蔽国外QUIC`：默认关。开后国外 UDP 443 拒绝，强制走 TCP
-- `过滤低倍率` / `过滤高倍率`：默认关。开后剔掉对应倍率节点
-- `覆写DNS_TUN`：默认开。DNS fake-ip、国内/国外 DNS 分流、TUN 开启；IPv6 始终关
-
-策略组开关在脚本顶部 `ENABLE`：改 false 不生成该组，对应规则自动去掉。
+脚本顶部 OPTIONS、ENABLE 可以改：隐藏地区组、QUIC 拦截、订阅1/2/3 分组、各服务组开关，改完保存再刷新订阅。
